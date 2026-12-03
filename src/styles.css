@@ -473,3 +473,6 @@ section[id] { scroll-margin-top: 96px; }
 .prose .note { display: flex; gap: 12px; align-items: flex-start; background: var(--tint); border-radius: var(--r); padding: 16px 18px; font-size: 15px; color: var(--muted); }
 .prose .note .ico { color: var(--green); font-size: 20px; flex-shrink: 0; margin-top: .3em; }
 .prose .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2em; }
+
+/* EW3 source date and terms */
+.ew3-note { background: var(--tint); padding: 18px; border-radius: var(--r); line-height: 1.8; margin-bottom: 24px; }

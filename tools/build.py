@@ -4,6 +4,7 @@
 import json, os, re, shutil, sys
 from urllib.parse import quote
 from html import escape
+from ew3 import section as ew3_jobs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'site')
@@ -46,13 +47,14 @@ def img(name, alt='', big=False, eager=False):
 
 
 TOP = [('/us', '美国'), ('/au', '澳洲'), ('/nz', '新西兰'), ('/sg', '新加坡'), ('/mx', '墨西哥')]  # 顶部菜单只放国家
-NAV = [('/', '首页'), ('/us', '美国移民签证'), ('/au', '澳洲工作'), ('/nz', '新西兰工签'), ('/sg', '新加坡工签'),
+NAV = [('/', '首页'), ('/us', '美国移民签证'), ('/ew3', '美国 EW3'), ('/au', '澳洲工作'), ('/nz', '新西兰工签'), ('/sg', '新加坡工签'),
        ('/jobs', '新加坡职位'), ('/mx', '墨西哥工签绿卡'), ('/blog', '出海攻略'), ('/about', '关于我们')]
 
 
 def page(slug, title, desc, body, scripts=('app.js',), kw='', pic='alpaca-sg', ld=()):
-    here = '/sg' if slug == '/jobs' else slug  # 职位查询归在新加坡下
-    nav = ''.join(f'<a href="{h}"{" class=\"on\" aria-current=\"page\"" if h == here else ""}>{t}</a>' for h, t in TOP)
+    here = '/sg' if slug == '/jobs' else '/us' if slug == '/ew3' else slug  # 职位查询归在新加坡下
+    active = ' class="on" aria-current="page"'
+    nav = ''.join(f'<a href="{h}"{active if h == here else ""}>{t}</a>' for h, t in TOP)
     js = ''.join(f'<script src="/{s}"></script>' for s in scripts)
     full_title = title if slug == '/' else f'{title}｜羊驼出海 LLAMA VISA'
     url = SITE + slug
@@ -396,6 +398,8 @@ index_body = f'''{carousel()}
 
 {cta()}'''
 
+index_body = index_body.replace('<section class="sec" id="services">', '<section class="sec tint"><div class="wrap"><div class="head"><div><span class="kicker">美国 EW3</span><h2>美国岗位与申请资料</h2><p>仓储、清洁、食品加工、酒店客房等 22 个岗位资料，附英文简历模板。</p></div></div><div class="acts"><a class="btn green" href="/ew3">查看 EW3 板块</a></div></div></section>' + '<section class="sec" id="services">')
+
 # ---------------- 美国 ----------------
 def h2b_jobs():
     with open(os.path.join(ROOT, 'src', 'h2b-jobs.json')) as feed:
@@ -457,6 +461,8 @@ h2b_section = f'''<section class="sec alt" id="h2b"><div class="wrap">
 
 us_body = f'''{banner('us-gg', '美国移民签证', '美国移民签证', '短期签证还是长期绿卡，先评估，再挑最快最稳的路。', ['B1/B2', 'F-1', 'H-1B', 'H-2B', 'L-1', 'O-1', 'EB-1A', 'NIW', 'EB-5'],
               f'<div class="acts">{btn(consult("美国移民签证"), "免费评估", "sun", "messages-square")}{btn("#h2b", "H-2B 工签与职位", "glass", "briefcase")}{btn("#to-us", "墨西哥转美签", "glass", "plane-takeoff")}</div>')}
+
+<section class="sec tint"><div class="wrap"><div class="head"><div><span class="kicker">美国 EW3</span><h2>美国岗位与申请资料</h2><p>仓储、清洁、食品加工、酒店客房等 22 个岗位资料，附英文简历模板。</p></div></div><div class="acts"><a class="btn green" href="/ew3">查看 EW3 板块</a></div></div></section>
 
 {h2b_section}
 
@@ -846,7 +852,7 @@ contact_body = f'''{banner('airport2', '免费咨询', '免费咨询', '留个�
     <div class="fgrid">
       <label class="f" for="f-service">感兴趣的服务
         <select id="f-service" name="service">
-          <option>美国移民签证</option><option>美国 H-2B 工签</option><option>澳洲工作</option><option>新西兰工作签证</option><option>新加坡工作签证</option><option>墨西哥工签绿卡</option><option>还不确定，想听建议</option>
+          <option>美国移民签证</option><option>美国 EW3</option><option>美国 H-2B 工签</option><option>澳洲工作</option><option>新西兰工作签证</option><option>新加坡工作签证</option><option>墨西哥工签绿卡</option><option>还不确定，想听建议</option>
         </select>
       </label>
       <label class="f" for="f-when">计划出发时间
@@ -862,10 +868,13 @@ contact_body = f'''{banner('airport2', '免费咨询', '免费咨询', '留个�
   </form>
 </div></section>'''
 
+ew3_body = banner('us-gg', '美国 EW3', '美国 EW3 · 岗位与资料', '先了解工作，再准备申请资料。查看岗位清单，下载英文简历模板，预约一对一咨询。', ['仓储', '清洁', '食品加工', '酒店客房'], '<div class="acts"><a class="btn sun" href="#ew3-jobs">查看岗位</a><a class="btn glass" href="/contact?service=美国%20EW3">咨询 EW3</a></div>') + ew3_jobs() + '''<section class="sec" id="ew3-materials"><div class="wrap"><div class="head"><div><span class="kicker">申请准备</span><h2>岗位清单与英文简历模板</h2><p>先下载了解，个人资料通过与顾问确认的渠道提交。</p></div></div><div class="icards"><article class="icard"><h3>岗位清单 PDF</h3><p>保留英文岗位编号、工作地点、原始工资及预计递交时间。</p><a class="btn green" href="/downloads/ew3-job-availability-2026-11-17.pdf" download>下载岗位清单</a></article><article class="icard"><h3>英文简历模板 Word</h3><p>按模板填写护照姓名、联系方式、教育经历、近五年工作及自雇经历、失业时段和紧急联系人。日期及地址请完整核对。</p><a class="btn green" href="/downloads/ew3-resume-template.docx" download>下载简历模板</a></article><article class="icard"><h3>先确认申请路径</h3><p>结合个人情况核实雇主、岗位要求、费用和办理环节；岗位清单本身不构成移民资格认定。</p><a class="btn line" href="/blog/us-eb3-guide">了解 EB-3 职业移民</a></article></div></div></section>''' + cta('us-nyc', '对哪个岗位感兴趣？', '带上岗位编号，顾问帮你确认岗位状态和下一步所需资料。', consult('美国 EW3'))
+
 # (文件名, 路径, 标题, 描述, 正文, 脚本, 关键词, 分享图, 结构化数据)
 FAQ_LD = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
     {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}
 PAGES = [
+    ('ew3', '/ew3', '美国 EW3 岗位与简历模板', '查看美国 EW3 仓储、清洁、食品加工与客房岗位资料，下载岗位清单及英文简历模板。', ew3_body, ('app.js',), 'EW3,美国岗位,英文简历模板', 'us-gg', ()),
     ('index', '/', '羊驼出海 LLAMA VISA｜美国签证移民·新西兰工签·新加坡工签·墨西哥绿卡',
      f'羊驼出海（LLAMA VISA）出国签证与移民服务：美国旅游、留学、工作签证与绿卡，新西兰工作签证，新加坡 EP、S Pass、WP 工作准证和 {N_JOBS} 个在招职位，墨西哥工签与永久居留。要出国找羊驼，免费评估。',
      index_body, ('jobs-data.js', 'app.js'),
@@ -928,5 +937,6 @@ open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisa
 for src, dst in [('src/styles.css', 'styles.css'), ('src/app.js', 'app.js'), ('src/jobs-data.js', 'jobs-data.js'), ('logo.svg', 'logo.svg'), ('src/brand/logo.png', 'logo.png'), ('src/brand/favicon.png', 'favicon.png'), ('src/brand/favicon.ico', 'favicon.ico'), ('src/brand/apple-touch-icon.png', 'apple-touch-icon.png')]:
     shutil.copy(os.path.join(ROOT, src), os.path.join(OUT, dst))
 shutil.copytree(os.path.join(ROOT, 'src/img'), os.path.join(OUT, 'img'))  # 自有图片（Unsplash 图在 Vercel 构建时另外下载）
+shutil.copytree(os.path.join(ROOT, 'src/downloads'), os.path.join(OUT, 'downloads'))
 json.dump(icons, open(ICON_CACHE, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
 print('built', len(PAGES), 'pages,', len(icons), 'icons')
