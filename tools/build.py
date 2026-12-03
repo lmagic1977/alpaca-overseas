@@ -1,8 +1,8 @@
+from urllib.parse import urlencode, quote
 # 生成多页面站点到 site/：共用页眉页脚，图标在生成时内联为 SVG（不依赖 CDN）。
 # 用法：python3 tools/build.py [lucide-static 的 icons 目录]
 # 图标会缓存到 tools/icons.json，之后没有 lucide 目录也能重新生成。
 import json, os, re, shutil, sys
-from urllib.parse import quote
 from html import escape
 from ew3 import section as ew3_jobs
 
@@ -46,7 +46,7 @@ def img(name, alt='', big=False, eager=False):
     return f'<div class="ph"><img {src} alt="{alt}" {attrs} decoding="async"></div>'
 
 
-TOP = [('/us', '美国'), ('/au', '澳洲'), ('/nz', '新西兰'), ('/sg', '新加坡'), ('/mx', '墨西哥')]  # 顶部菜单只放国家
+TOP = [('/us', '美国'), ('/au', '澳洲'), ('/nz', '新西兰'), ('/sg', '新加坡'), ('/mx', '墨西哥')]
 NAV = [('/', '首页'), ('/us', '美国移民签证'), ('/ew3', '美国 EW3'), ('/au', '澳洲工作'), ('/nz', '新西兰工签'), ('/sg', '新加坡工签'),
        ('/jobs', '新加坡职位'), ('/mx', '墨西哥工签绿卡'), ('/blog', '出海攻略'), ('/about', '关于我们')]
 
@@ -459,8 +459,57 @@ h2b_section = f'''<section class="sec alt" id="h2b"><div class="wrap">
 </div></section>
 '''
 
+ew3_section = f'''<section class="sec" id="ew3"><div class="wrap">
+  {head('美国职业移民', 'EW-3 雇主担保移民', 'EW-3 属于 EB-3 的 Other Workers 类别，适用于要求少于两年培训或工作经验的永久性全职岗位。')}
+  <p>签约前书面确认美国雇主、岗位、工作地点、职责、薪资和任职要求。雇主通常先办理 PERM 劳工认证，再递交 I-140。后续按签证排期和个案进度办理 NVC 材料、领事面试和移民签证。</p>
+  <p>羊驼出海提供资料整理指导、岗位信息确认、进度跟进、NVC 材料及面试准备指导。办理时间取决于签证名额和个案审理。随行家属或境内 I-485 路线可另行评估。</p>
+  <h3>主申请人领事路线服务费 298,000 元</h3>
+  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="EW-3 四期付款表">
+    <table style="width:100%;min-width:480px;text-align:left">
+      <thead><tr><th scope="col">期次及付款条件</th><th scope="col">本期</th><th scope="col">累计</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">一期 · 书面确认岗位及费用清单并签约</th><td>38,000 元</td><td>38,000 元</td></tr>
+        <tr><th scope="row">二期 · 收到获批的 ETA-9089 劳工认证凭证</th><td>80,000 元</td><td>118,000 元</td></tr>
+        <tr><th scope="row">三期 · 收到 USCIS 的 I-140 批准通知</th><td>100,000 元</td><td>218,000 元</td></tr>
+        <tr><th scope="row">四期 · 主申请人移民签证实际签发</th><td>80,000 元</td><td>298,000 元</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>第二至第四期在收到对应凭证和书面付款通知后 5 个工作日内支付。</p>
+  <h3>29.8 万元服务费之外的费用</h3>
+  <p>主申请人和随行家属按人缴费。以广州指定机构基础体检为例，15 岁及以上每人预留 <strong>580 美元 + 1,700 元人民币</strong>，2–14 岁为 580 美元 + 1,500 元人民币，2 岁以下为 580 美元 + 700 元人民币。</p>
+  <ul>
+    <li>职业移民签证申请处理费：345 美元／人，收到 NVC 或领馆缴费通知后支付。<a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html">美国国务院收费表</a></li>
+    <li>USCIS 移民费：235 美元／人，移民签证签发后支付，通常在赴美前缴纳。<a href="https://www.uscis.gov/sites/default/files/document/forms/g-1055.pdf">USCIS 收费表</a></li>
+    <li>基础体检费：在面试前向指定体检机构支付。实际金额按体检地点、年龄和预约时收费确定。<a href="https://travel.state.gov/content/travel/en/us-visas/Supplements/Supplements_by_Post/GUZ-Guangzhou.html">广州领馆体检说明</a></li>
+  </ul>
+  <p>补种疫苗、额外检查、公证、翻译、邮寄、差旅及申请人自行另聘律师的费用，按实际发生另计。政府收费以缴费时标准为准。雇主依法应承担的 PERM 招聘费和雇主律师费由雇主承担。</p>
+  <h3>办理失败或退出时的退款</h3>
+  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="EW-3 退款金额表">
+    <table style="width:100%;min-width:540px;text-align:left">
+      <thead><tr><th scope="col">办理阶段</th><th scope="col">累计已付</th><th scope="col">最终拒绝并终止</th><th scope="col">客户主动退出</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">PERM 尚未获批</th><td>38,000 元</td><td>退 28,000 元</td><td>退 18,000 元</td></tr>
+        <tr><th scope="row">PERM 已获批，I-140 尚未获批</th><td>118,000 元</td><td>退 80,000 元</td><td>退 60,000 元</td></tr>
+        <tr><th scope="row">I-140 已获批，移民签证尚未签发</th><td>218,000 元</td><td>退 150,000 元</td><td>退 120,000 元</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>上表按各节点应付款已付清计算。实际已付较少时，以实际已付服务费减去表内对应的扣款（表列累计已付减去表列退款）计算，最低退至零。未触发的后续款无需支付。</p>
+  <ul>
+    <li>服务方违约、岗位或雇主不真实、雇主撤回担保或岗位取消，导致原方案无法继续：可终止并全退已付服务费。经客户书面同意更换雇主时，已付款抵扣新方案。</li>
+    <li>政策变化使原申请无法继续并终止：按最终拒绝一栏结算。排期、补件或行政审查期间选择退出：按主动退出一栏结算。</li>
+    <li>材料严重失实、故意隐瞒重要事实或经书面催告仍拒绝提供必要材料，直接导致案件无法继续：按主动退出一栏的扣款上限结算。</li>
+    <li>符合条件的退款在收到书面终止申请及原付款人账户资料后 10 个工作日内退回。已支付的政府或第三方费用按其规则办理。</li>
+  </ul>
+  <div class="acts">{btn(consult('美国 EW-3 雇主担保移民'), '咨询 EW-3', 'green', 'messages-square')}</div>
+  <p><a href="https://flag.dol.gov/programs/PERM">美国劳工部 PERM 流程</a> · <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html">美国国务院签证排期</a></p>
+</div></section>'''
+
 us_body = f'''{banner('us-gg', '美国移民签证', '美国移民签证', '短期签证还是长期绿卡，先评估，再挑最快最稳的路。', ['B1/B2', 'F-1', 'H-1B', 'H-2B', 'L-1', 'O-1', 'EB-1A', 'NIW', 'EB-5'],
-              f'<div class="acts">{btn(consult("美国移民签证"), "免费评估", "sun", "messages-square")}{btn("#h2b", "H-2B 工签与职位", "glass", "briefcase")}{btn("#to-us", "墨西哥转美签", "glass", "plane-takeoff")}</div>')}
+              f'<div class="acts">{btn(consult("美国移民签证"), "免费评估", "sun", "messages-square")}{btn("#ew3", "EW-3 雇主担保", "glass", "id-card")}{btn("#h2b", "H-2B 工签与职位", "glass", "briefcase")}{btn("#to-us", "墨西哥转美签", "glass", "plane-takeoff")}</div>')}
+
+{ew3_section}
 
 <section class="sec tint"><div class="wrap"><div class="head"><div><span class="kicker">美国 EW3</span><h2>美国岗位与申请资料</h2><p>仓储、清洁、食品加工、酒店客房等 22 个岗位资料，附英文简历模板。</p></div></div><div class="acts"><a class="btn green" href="/ew3">查看 EW3 板块</a></div></div></section>
 
@@ -505,30 +554,6 @@ us_body = f'''{banner('us-gg', '美国移民签证', '美国移民签证', '短�
 
 {cta('us-nyc', '想去美国？先免费评估', '告诉我们你的学历、工作和目标，顾问帮你挑路径。', consult('美国移民签证'))}'''
 
-# ---------------- 澳洲、新西兰岗位（行业筛选由 src/app.js 处理）----------------
-JOBS_NOTE = '根据 2026 年 11 月招聘资料整理。岗位是否仍开放，以及工作地点、用工条件、薪资、工时和签证资格，请在申请前确认。'
-
-
-def country_jobs(code, country, service, jobs, note=JOBS_NOTE):
-    opts = ''.join(f'<option>{i}</option>' for i in sorted({j[0] for j in jobs}))
-    cards = ''.join(
-        f'<article class="icard" data-industry="{ind}"><span class="code">{ind}</span><h3>{t}</h3><p><strong>{pay}</strong></p><p>{d}</p>'
-        f'<div class="acts"><a class="btn green" href="/contact?service={quote(service)}&amp;msg={quote(f"我想咨询{country}岗位：{t}")}">咨询{t}{ic("messages-square")}</a></div></article>'
-        for ind, t, pay, d in jobs)
-    return f'''<section class="sec alt" id="{code}-jobs" data-country-jobs><div class="wrap">
-  {head('招聘岗位', f'{country}工作岗位 · {len(jobs)} 个', note)}
-  <div class="country-jobs-filter" data-industry-controls hidden>
-    <label class="f" for="{code}-jobs-industry">按行业筛选
-      <select id="{code}-jobs-industry" data-industry-filter><option value="">全部行业</option>{opts}</select>
-    </label>
-    <p role="status" data-industry-count>显示 {len(jobs)} 个岗位</p>
-  </div>
-  <div class="icards">{cards}</div>
-  <div class="acts">{btn(consult(service), f'咨询{country}岗位', 'green', 'messages-square')}</div>
-</div></section>'''
-
-
-# (行业, 岗位, 薪资, 要求)
 AU_JOBS = [
     ('餐饮', '餐厅经理', '年薪 A$79,000 起', '至少 3 年酒店或餐厅管理经验，负责前场团队、排班和培训，需能用英语流利沟通。'),
     ('餐饮', '饺子制作工', '税前年薪 A$70,000–75,000，提供工作餐', '至少 3 年中式饺子制作经验，会调馅和包制多种饺子，熟悉和面机和压面机者优先。'),
@@ -543,6 +568,7 @@ AU_JOBS = [
     ('建筑技工', '建筑木工（框架）', '税前年薪 A$76,000 起', '至少 3 年相关经验，能看懂建筑施工图并放线。'),
     ('制造与加工', '钢结构焊工', '参考年薪 A$85,000–105,000', '至少 3 年实操经验，熟悉二保焊、手把焊和钢结构构件焊接。原资料列每周工作 60 小时起，工时和加班待遇需确认。'),
 ]
+
 NZ_JOBS = [
     ('建筑技工', '电工方向安装工', '时薪 NZ$25 起', '有 5–8 年电工经验，能独立安装监控、电箱、灯具和插座。有建筑电工经验者优先。'),
     ('汽车维修', '汽车喷漆工', '时薪 NZ$28–30', '至少 3 年汽车喷漆经验，可独立完成底漆、中涂和面漆。'),
@@ -560,36 +586,62 @@ NZ_JOBS = [
     ('酒店与清洁', '客房清洁员', '时薪 NZ$24 起', '至少 2 年商业客房清洁经验，能完成退房后的整套清洁。'),
 ]
 
-# ---------------- 澳洲 ----------------
-au_body = f'''{banner('airport', '澳洲工作', '澳洲工作岗位', '查看餐饮、建筑技工、汽车维修、运输等岗位的经验要求和参考薪资。', ['餐饮', '建筑技工', '汽车维修', '运输'],
+
+def country_jobs(country, service, jobs, section_id):
+    industries = sorted({industry for industry, *_ in jobs})
+    options = ''.join(f'<option>{industry}</option>' for industry in industries)
+    cards = []
+    for industry, title, pay, description in jobs:
+        query = urlencode({'service': service, 'msg': f'我想咨询{country}岗位：{title}'})
+        href = '/contact?' + query.replace('&', '&amp;')
+        cards.append(
+            f'<article class="icard" data-industry="{industry}"><span class="code">{industry}</span>'
+            f'<h3>{title}</h3><p><strong>{pay}</strong></p><p>{description}</p>'
+            f'<div class="acts">{btn(href, f"咨询{title}", "green", "messages-square")}</div></article>'
+        )
+    return f"""<section class="sec alt" id="{section_id}" data-country-jobs><div class="wrap">
+  {head('招聘岗位', f'{country}工作岗位 · {len(jobs)} 个', '根据 2026 年 11 月招聘资料整理。岗位是否仍开放，以及工作地点、用工条件、薪资、工时和签证资格，请在申请前确认。')}
+  <div class="country-jobs-filter" data-industry-controls hidden>
+    <label class="f" for="{section_id}-industry">按行业筛选
+      <select id="{section_id}-industry" data-industry-filter><option value="">全部行业</option>{options}</select>
+    </label>
+    <p role="status" data-industry-count>显示 {len(jobs)} 个岗位</p>
+  </div>
+  <div class="icards">{''.join(cards)}</div>
+  <div class="acts">{btn(consult(service), f'咨询{country}岗位', 'green', 'messages-square')}</div>
+</div></section>"""
+
+
+au_body = f"""{banner('airport', '澳洲工作', '澳洲工作岗位', '查看餐饮、建筑技工、汽车维修、运输等岗位的经验要求和参考薪资。',
+              ['餐饮', '建筑技工', '汽车维修', '运输'],
               f'<div class="acts">{btn("#au-jobs", "查看岗位", "sun", "briefcase")}</div>')}
-{country_jobs('au', '澳洲', '澳洲工作', AU_JOBS)}'''
+{country_jobs('澳洲', '澳洲工作', AU_JOBS, 'au-jobs')}"""
 
 # ---------------- 新西兰 ----------------
 NZ_REQ = [
     ('graduation-cap', '学历', '中专及以上', '中专、大专、本科等学历均可报名。'),
     ('briefcase', '工作经验', '2 年以上', '相关工作经验满 2 年。'),
     ('receipt', '经验证明', '社保或工资流水', '必须提供社保缴纳记录或工资流水。'),
-    ('languages', '英语', '雅思 4 / PTE 29', '按岗位要求提供：雅思 4 分、PTE 29 分或托福 iBT 31 分及以上。'),
+    ('languages', '英语', 'PTE 29 分', 'PTE 成绩 29 分及以上。'),
 ]
 NZ_MATCH = [
     ('wrench', '中专、大专', '协助匹配与所学专业相符的工作。'),
-    ('graduation-cap', '本科＋学位证', '可协助匹配更多工种，能否录用以雇主面试和岗位要求为准。'),
+    ('graduation-cap', '本科＋学位证', '公司负责协助匹配任何工种的工作。'),
     ('award', '国内技能培训', '本科可协助在国内培训技能，到新西兰再就业。'),
 ]
 NZ_STEPS = [
     ('search', '条件评估'), ('user-check', '岗位匹配'), ('messages-square', '雇主面试'),
     ('pen-line', '签订雇佣合同'), ('send', '递交签证'), ('plane-takeoff', '获批赴新'),
 ]
-NZ_PAY = [('签约，启动评估与文书', 'pen-line', '¥10,000'), ('签证材料备齐、递交申请前', 'file-check', '¥40,000'), ('签证获批后', 'stamp', '¥20,000')]
+NZ_PAY = [('报名', 'pen-line', '¥10,000'), ('面试通过并确认雇佣合同后', 'file-check', '¥40,000'), ('签证获批后', 'stamp', '¥20,000')]
 
-nz_body = f'''{banner('nz-lake', '新西兰工作签证', '新西兰工作项目开放报名', '有技术、有工作经验，想去新西兰工作？不只招厨师，建筑、汽修、制造、酒店等多行业岗位可咨询。', ['AEWV', '多行业岗位', '持牌律师服务'],
+nz_body = f'''{banner('nz-lake', '新西兰工作签证', '新西兰工作项目开放报名', '有技术、有工作经验，想去新西兰工作？不限厨师，多行业岗位可咨询。', ['AEWV', '多行业岗位', '持牌律师服务'],
               f'<div class="acts">{btn(consult("新西兰工作签证"), "免费评估", "sun", "messages-square")}{btn("#nz-jobs", "查看岗位", "glass", "briefcase")}{btn("#fee", "看费用", "glass", "wallet")}</div>')}
 
-{country_jobs('nz', '新西兰', '新西兰工作签证', NZ_JOBS, JOBS_NOTE + '薪资按招聘资料列出：时薪为税前，周薪为税后。新西兰法定最低工资每年 4 月调整。')}
+{country_jobs('新西兰', '新西兰工作签证', NZ_JOBS, 'nz-jobs')}
 
 <section class="sec" id="job"><div class="wrap">
-  {head('申请条件', '报名基本条件', '学历、经验和证明是我们的报名门槛；英语成绩是新西兰移民局对技能等级 3–5 岗位的要求。具体技能和资质以岗位和雇主要求为准。')}
+  {head('申请条件', '这四项都要满足', '具体技能、英语和资质要求因岗位而异，根据你的经历与雇主实际需求匹配。')}
   {vtypes(NZ_REQ)}
 </div></section>
 
@@ -607,17 +659,17 @@ nz_body = f'''{banner('nz-lake', '新西兰工作签证', '新西兰工作项目
 <section class="sec tint" id="fee"><div class="wrap">
   {head('服务费用', '总费用 7 万，分 3 期付')}
   <div class="fee">
-    <div class="fee-total"><span>服务总费用</span><b>¥70,000</b><small>人民币，已包含持牌律师服务费。签约前提供律师姓名和执照编号，可在新西兰官方登记中核实。</small></div>
+    <div class="fee-total"><span>服务总费用</span><b>¥70,000</b><small>人民币，已包含持牌律师服务费</small></div>
     <ol class="fee-steps one">
     {''.join(f'<li><span class="ic">{ic(i)}</span><span class="when">第 {n + 1} 期 · {w}</span><b>{a}</b></li>' for n, (w, i, a) in enumerate(NZ_PAY))}
     </ol>
   </div>
-  <p class="note-box">{ic('info')}<span>服务费只对应签证文书和律师服务，我们不收“买工作”的钱。按新西兰规定，招聘费用由雇主承担，任何人都不能向求职者收取工作机会费。签证申请费、机票、体检、公证、翻译及保险等第三方费用另计。退款按协议约定，不承诺包签。</span></p>
+  <p class="note-box">{ic('info')}<span>签证申请费、机票、体检、公证、翻译及保险等第三方费用另计。退款按协议约定，不承诺包签。</span></p>
 </div></section>
 
 <section class="sec"><div class="wrap">
   {split('nz-town', '新西兰小镇街景', '先评估，再办理', '有意向请发送这些信息', '顾问看完先帮你评估，符合条件再办理。',
-         ['年龄', '职业和工作年限', '学历', '英语水平（雅思或 PTE 成绩）', '能否提供社保或工资流水'],
+         ['年龄', '职业和工作年限', '学历', '英语水平（PTE 成绩）', '能否提供社保或工资流水'],
          btn(consult('新西兰工作签证'), '发给顾问评估'), rev=True)}
 </div></section>
 
@@ -625,7 +677,7 @@ nz_body = f'''{banner('nz-lake', '新西兰工作签证', '新西兰工作项目
   {head('签证类别', '四种方式去新西兰')}
   {vtypes([
       ('briefcase', 'AEWV', '认证雇主工签', '主流工签。雇主先认证、做岗位核查。'),
-      ('leaf', '绿名单', 'Green List', '医护、工程、IT 等紧缺职业，满足注册和薪资条件可申请居留。能否适用要看具体职业，评估时逐个确认。'),
+      ('leaf', '绿名单', 'Green List', '医护、工程、IT、建筑等紧缺职业，可直通或 2 年后申居留。'),
       ('id-card', 'SMC', '技术移民', '在新西兰工作，学历或收入达标，积分评估。'),
       ('tent-tree', 'WHV', '打工度假', '18–30 岁，名额有限，边玩边打工。'),
   ])}
@@ -847,12 +899,12 @@ contact_body = f'''{banner('airport2', '免费咨询', '免费咨询', '留个�
     <h2>说说你的情况</h2>
     <div class="fgrid">
       <label class="f" for="f-name">称呼<input id="f-name" name="name" autocomplete="name" placeholder="例如：王先生" required></label>
-      <label class="f" for="f-contact">手机或微信号<input id="f-contact" name="contact" placeholder="方便顾问联系你" required></label>
+      <label class="f" for="f-contact">微信号（必填）<input id="f-contact" name="wechat" placeholder="请填写可添加好友的微信号" maxlength="100" required></label>
     </div>
     <div class="fgrid">
       <label class="f" for="f-service">感兴趣的服务
         <select id="f-service" name="service">
-          <option>美国移民签证</option><option>美国 EW3</option><option>美国 H-2B 工签</option><option>澳洲工作</option><option>新西兰工作签证</option><option>新加坡工作签证</option><option>墨西哥工签绿卡</option><option>还不确定，想听建议</option>
+          <option>美国移民签证</option><option>美国 EW3</option><option>美国 H-2B 工签</option><option>美国 EW-3 雇主担保移民</option><option>澳洲工作</option><option>新西兰工作签证</option><option>新加坡工作签证</option><option>墨西哥工签绿卡</option><option>还不确定，想听建议</option>
         </select>
       </label>
       <label class="f" for="f-when">计划出发时间
@@ -863,12 +915,12 @@ contact_body = f'''{banner('airport2', '免费咨询', '免费咨询', '留个�
     <label class="hp" aria-hidden="true">请勿填写<input id="f-site" name="website" tabindex="-1" autocomplete="off"></label>
     <p class="err" id="f-err" hidden>请填写称呼和联系方式，顾问才能联系到你。</p>
     <button class="btn green" type="submit" style="justify-self:start">{ic('send')}提交预约</button>
-    <p class="fine">提交即表示你同意我们为联系你而使用以上信息，资料不会提供给第三方。</p>
+    <p class="fine">提交即表示你同意我们为联系你而使用以上信息，资料仅用于咨询联系，并通过邮件服务发送给顾问。</p>
     <div class="ok" id="f-ok" hidden><b>已收到你的预约</b><span id="f-ok-txt"></span></div>
   </form>
 </div></section>'''
 
-ew3_body = banner('us-gg', '美国 EW3', '美国 EW3 · 岗位与资料', '先了解工作，再准备申请资料。查看岗位清单，下载英文简历模板，预约一对一咨询。', ['仓储', '清洁', '食品加工', '酒店客房'], '<div class="acts"><a class="btn sun" href="#ew3-jobs">查看岗位</a><a class="btn glass" href="/contact?service=美国%20EW3">咨询 EW3</a></div>') + ew3_jobs() + '''<section class="sec" id="ew3-materials"><div class="wrap"><div class="head"><div><span class="kicker">申请准备</span><h2>岗位清单与英文简历模板</h2><p>先下载了解，个人资料通过与顾问确认的渠道提交。</p></div></div><div class="icards"><article class="icard"><h3>岗位清单 PDF</h3><p>保留英文岗位编号、工作地点、原始工资及预计递交时间。</p><a class="btn green" href="/downloads/ew3-job-availability-2026-11-17.pdf" download>下载岗位清单</a></article><article class="icard"><h3>英文简历模板 Word</h3><p>按模板填写护照姓名、联系方式、教育经历、近五年工作及自雇经历、失业时段和紧急联系人。日期及地址请完整核对。</p><a class="btn green" href="/downloads/ew3-resume-template.docx" download>下载简历模板</a></article><article class="icard"><h3>先确认申请路径</h3><p>结合个人情况核实雇主、岗位要求、费用和办理环节；岗位清单本身不构成移民资格认定。</p><a class="btn line" href="/blog/us-eb3-guide">了解 EB-3 职业移民</a></article></div></div></section>''' + cta('us-nyc', '对哪个岗位感兴趣？', '带上岗位编号，顾问帮你确认岗位状态和下一步所需资料。', consult('美国 EW3'))
+ew3_body = banner('us-gg', '美国 EW3', '美国 EW3 · 岗位与资料', '先了解工作，再准备申请资料。查看岗位清单，下载英文简历模板，预约一对一咨询。', ['仓储', '清洁', '食品加工', '酒店客房'], '<div class="acts"><a class="btn sun" href="#ew3-jobs">查看岗位</a><a class="btn glass" href="/contact?service=美国%20EW3">咨询 EW3</a><a class="btn glass" href="/us#ew3">服务内容与费用</a></div>') + ew3_jobs() + '''<section class="sec" id="ew3-materials"><div class="wrap"><div class="head"><div><span class="kicker">申请准备</span><h2>岗位清单与英文简历模板</h2><p>先下载了解，个人资料通过与顾问确认的渠道提交。</p></div></div><div class="icards"><article class="icard"><h3>岗位清单 PDF</h3><p>保留英文岗位编号、工作地点、原始工资及预计递交时间。</p><a class="btn green" href="/downloads/ew3-job-availability-2026-11-17.pdf" download>下载岗位清单</a></article><article class="icard"><h3>英文简历模板 Word</h3><p>按模板填写护照姓名、联系方式、教育经历、近五年工作及自雇经历、失业时段和紧急联系人。日期及地址请完整核对。</p><a class="btn green" href="/downloads/ew3-resume-template.docx" download>下载简历模板</a></article><article class="icard"><h3>先确认申请路径</h3><p>结合个人情况核实雇主、岗位要求、费用和办理环节；岗位清单本身不构成移民资格认定。</p><a class="btn line" href="/blog/us-eb3-guide">了解 EB-3 职业移民</a></article></div></div></section>''' + cta('us-nyc', '对哪个岗位感兴趣？', '带上岗位编号，顾问帮你确认岗位状态和下一步所需资料。', consult('美国 EW3'))
 
 # (文件名, 路径, 标题, 描述, 正文, 脚本, 关键词, 分享图, 结构化数据)
 FAQ_LD = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
@@ -879,7 +931,7 @@ PAGES = [
      f'羊驼出海（LLAMA VISA）出国签证与移民服务：美国旅游、留学、工作签证与绿卡，新西兰工作签证，新加坡 EP、S Pass、WP 工作准证和 {N_JOBS} 个在招职位，墨西哥工签与永久居留。要出国找羊驼，免费评估。',
      index_body, ('jobs-data.js', 'app.js'),
      '羊驼出海,LLAMA VISA,出国签证,移民中介,出国工作,美国签证,美国移民,新西兰工签,新加坡工签,新加坡工作,墨西哥绿卡,墨西哥签美国', 'alpaca-sg', ()),
-    ('us', '/us', '美国签证与移民｜B1/B2、F-1、H-1B、H-2B、NIW、EB-5 绿卡办理',
+    ('us', '/us', '美国签证与移民｜B1/B2、F-1、H-1B、H-2B、NIW、EW-3、EB-5 绿卡办理',
      '美国旅游签证 B1/B2、留学 F-1、工作签证 H-1B、H-2B、L-1、O-1，以及 EB-1A、NIW、EB-5 绿卡规划。拒签复盘、材料准备、面签辅导，也可先拿墨西哥身份再申请美签。',
      us_body, ('app.js',),
      '美国签证,美国移民,美签,美国旅游签证,B1/B2,F-1留学签证,H-1B,H-2B,L-1,O-1,EB-1A,NIW,EB-5,美国绿卡,美签拒签,墨西哥签美国', 'us-gg',
@@ -888,7 +940,7 @@ PAGES = [
      '查看澳洲招聘资料中的岗位、参考薪资和经验要求，咨询岗位状态与雇主申请条件。',
      au_body, ('app.js',), '澳洲工作,澳大利亚招聘,澳洲打工', 'airport', ()),
     ('nz', '/nz', '新西兰工作签证｜AEWV 认证雇主工签、新西兰工作项目',
-     '新西兰认证雇主工作签证 AEWV：建筑、汽修、餐饮、制造、酒店等多行业岗位。中专以上学历、2 年以上工作经验，英语按岗位要求（雅思 4 / PTE 29），持牌律师服务，先免费评估。',
+     '新西兰工作签证 AEWV 办理：中专以上学历、2 年以上工作经验、PTE 29 分即可报名，多行业岗位匹配，持牌移民律师服务，做满条件可衔接新西兰居留。',
      nz_body, ('app.js',),
      '新西兰工签,新西兰工作签证,AEWV,新西兰工作,新西兰打工,新西兰移民,新西兰绿名单,新西兰技术移民', 'nz-lake',
      (service_ld('新西兰工作签证', '新西兰认证雇主工作签证 AEWV 与多行业岗位匹配。', '新西兰', ['新西兰工作签证', 'AEWV']),)),
@@ -938,5 +990,8 @@ for src, dst in [('src/styles.css', 'styles.css'), ('src/app.js', 'app.js'), ('s
     shutil.copy(os.path.join(ROOT, src), os.path.join(OUT, dst))
 shutil.copytree(os.path.join(ROOT, 'src/img'), os.path.join(OUT, 'img'))  # 自有图片（Unsplash 图在 Vercel 构建时另外下载）
 shutil.copytree(os.path.join(ROOT, 'src/downloads'), os.path.join(OUT, 'downloads'))
+for extra in ['404.html', '26ecedae2ca9f7c3035d17d4e576d5c9.txt']:
+    extra_source = os.path.join(ROOT, 'src', extra)
+    if os.path.isfile(extra_source): shutil.copy(extra_source, os.path.join(OUT, extra))
 json.dump(icons, open(ICON_CACHE, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
 print('built', len(PAGES), 'pages,', len(icons), 'icons')

@@ -1,0 +1,272 @@
+{
+  "/img/sg-merlion-s.jpg": {
+    "width": 800,
+    "height": 534,
+    "webp": "/img/sg-merlion-s.webp"
+  },
+  "/img/job-chef.jpg": {
+    "width": 1800,
+    "height": 1013,
+    "webp": "/img/job-chef.webp"
+  },
+  "/img/meeting.jpg": {
+    "width": 1800,
+    "height": 1200,
+    "webp": "/img/meeting.webp"
+  },
+  "/img/meeting2-s.jpg": {
+    "width": 800,
+    "height": 533,
+    "webp": "/img/meeting2-s.webp"
+  },
+  "/img/airport2.jpg": {
+    "width": 1800,
+    "height": 1200,
+    "webp": "/img/airport2.webp"
+  },
+  "/img/hero-alpaca.jpg": {
+    "width": 1800,
+    "height": 2700,
+    "webp": "/img/hero-alpaca.webp"
+  },
+  "/img/mx-gto.jpg": {
+    "width": 1800,
+    "height": 1200,
+    "webp": "/img/mx-gto.webp"
+  },
+  "/img/sg-bay.jpg": {
+    "width": 1800,
+    "height": 1200,
+    "webp": "/img/sg-bay.webp"
+  },
+  "/img/mx-gto-s.jpg": {
+    "width": 800,
+    "height": 533,
+    "webp": "/img/mx-gto-s.webp"
+  },
+  "/img/us-nyc.jpg": {
+    "width": 1800,
+    "height": 1199,
+    "webp": "/img/us-nyc.webp"
+  },
+  "/img/sg-mbs-s.jpg": {
+    "width": 800,
+    "height": 617,
+    "webp": "/img/sg-mbs-s.webp"
+  },
+  "/img/hero-alpaca2-s.jpg": {
+    "width": 800,
+    "height": 1067,
+    "webp": "/img/hero-alpaca2-s.webp"
+  },
+  "/img/nz-lake.jpg": {
+    "width": 1800,
+    "height": 1200,
+    "webp": "/img/nz-lake.webp"
+  },
+  "/img/airport-s.jpg": {
+    "width": 800,
+    "height": 1000,
+    "webp": "/img/airport-s.webp"
+  },
+  "/img/job-salon-s.jpg": {
+    "width": 800,
+    "height": 533,
+    "webp": "/img/job-salon-s.webp"
+  },
+  "/img/us-gg-s.jpg": {
+    "width": 800,
+    "height": 450,
+    "webp": "/img/us-gg-s.webp"
+  },
+  "/img/job-salon.jpg": {
+    "width": 1800,
+    "height": 1200,
+    "webp": "/img/job-salon.webp"
+  },
+  "/img/family.jpg": {
+    "width": 1800,
+    "height": 1200,
+    "webp": "/img/family.webp"
+  },
+  "/img/job-factory.jpg": {
+    "width": 1800,
+    "height": 2697,
+    "webp": "/img/job-factory.webp"
+  },
+  "/img/job-build-s.jpg": {
+    "width": 800,
+    "height": 533,
+    "webp": "/img/job-build-s.webp"
+  },
+  "/img/us-gg.jpg": {
+    "width": 1800,
+    "height": 1013,
+    "webp": "/img/us-gg.webp"
+  },
+  "/img/sg-merlion2.jpg": {
+    "width": 1800,
+    "height": 1194,
+    "webp": "/img/sg-merlion2.webp"
+  },
+  "/img/us-esb.jpg": {
+    "width": 1800,
+    "height": 1200,
+    "webp": "/img/us-esb.webp"
+  },
+  "/img/nz-lake-s.jpg": {
+    "width": 800,
+    "height": 533,
+    "webp": "/img/nz-lake-s.webp"
+  },
+  "/img/hero-alpaca-s.jpg": {
+    "width": 800,
+    "height": 1200,
+    "webp": "/img/hero-alpaca-s.webp"
+  },
+  "/img/meeting-s.jpg": {
+    "width": 800,
+    "height": 533,
+    "webp": "/img/meeting-s.webp"
+  },
+  "/img/sg-bay-s.jpg": {
+    "width": 800,
+    "height": 533,
+    "webp": "/img/sg-bay-s.webp"
+  },
+  "/img/job-factory-s.jpg": {
+    "width": 800,
+    "height": 1199,
+    "webp": "/img/job-factory-s.webp"
+  },
+  "/img/nz-hills-s.jpg": {
+    "width": 800,
+    "height": 800,
+    "webp": "/img/nz-hills-s.webp"
+  },
+  "/img/mx-angel2.jpg": {
+    "width": 1800,
+    "height": 1200,
+    "webp": "/img/mx-angel2.webp"
+  },
+  "/img/airport.jpg": {
+    "width": 1800,
+    "height": 2250,
+    "webp": "/img/airport.webp"
+  },
+  "/img/mx-angel2-s.jpg": {
+    "width": 800,
+    "height": 533,
+    "webp": "/img/mx-angel2-s.webp"
+  },
+  "/img/sg-mbs.jpg": {
+    "width": 1800,
+    "height": 1389,
+    "webp": "/img/sg-mbs.webp"
+  },
+  "/img/hero-alpaca2.jpg": {
+    "width": 1800,
+    "height": 2400,
+    "webp": "/img/hero-alpaca2.webp"
+  },
+  "/img/us-nyc-s.jpg": {
+    "width": 800,
+    "height": 533,
+    "webp": "/img/us-nyc-s.webp"
+  },
+  "/img/family-s.jpg": {
+    "width": 800,
+    "height": 533,
+    "webp": "/img/family-s.webp"
+  },
+  "/img/sg-merlion2-s.jpg": {
+    "width": 800,
+    "height": 531,
+    "webp": "/img/sg-merlion2-s.webp"
+  },
+  "/img/nz-hills.jpg": {
+    "width": 1800,
+    "height": 1800,
+    "webp": "/img/nz-hills.webp"
+  },
+  "/img/nz-town-s.jpg": {
+    "width": 800,
+    "height": 450,
+    "webp": "/img/nz-town-s.webp"
+  },
+  "/img/alpaca-sg.jpg": {
+    "width": 1672,
+    "height": 941,
+    "webp": "/img/alpaca-sg.webp"
+  },
+  "/img/job-driver-s.jpg": {
+    "width": 800,
+    "height": 1200,
+    "webp": "/img/job-driver-s.webp"
+  },
+  "/img/nz-town.jpg": {
+    "width": 1800,
+    "height": 1013,
+    "webp": "/img/nz-town.webp"
+  },
+  "/img/sg-merlion.jpg": {
+    "width": 1800,
+    "height": 1202,
+    "webp": "/img/sg-merlion.webp"
+  },
+  "/img/job-build.jpg": {
+    "width": 1800,
+    "height": 1200,
+    "webp": "/img/job-build.webp"
+  },
+  "/img/us-esb-s.jpg": {
+    "width": 800,
+    "height": 533,
+    "webp": "/img/us-esb-s.webp"
+  },
+  "/img/meeting2.jpg": {
+    "width": 1800,
+    "height": 1200,
+    "webp": "/img/meeting2.webp"
+  },
+  "/img/job-hotel-s.jpg": {
+    "width": 800,
+    "height": 533,
+    "webp": "/img/job-hotel-s.webp"
+  },
+  "/img/job-driver.jpg": {
+    "width": 1800,
+    "height": 2700,
+    "webp": "/img/job-driver.webp"
+  },
+  "/img/job-chef-s.jpg": {
+    "width": 800,
+    "height": 450,
+    "webp": "/img/job-chef-s.webp"
+  },
+  "/img/mx-angel-s.jpg": {
+    "width": 800,
+    "height": 533,
+    "webp": "/img/mx-angel-s.webp"
+  },
+  "/img/job-hotel.jpg": {
+    "width": 1800,
+    "height": 1200,
+    "webp": "/img/job-hotel.webp"
+  },
+  "/img/mx-angel.jpg": {
+    "width": 1800,
+    "height": 1200,
+    "webp": "/img/mx-angel.webp"
+  },
+  "/img/airport2-s.jpg": {
+    "width": 800,
+    "height": 533,
+    "webp": "/img/airport2-s.webp"
+  },
+  "/img/alpaca-sg-s.jpg": {
+    "width": 800,
+    "height": 450,
+    "webp": "/img/alpaca-sg-s.webp"
+  }
+}

@@ -116,20 +116,32 @@ document.querySelectorAll('[data-country-jobs]').forEach(function (section) {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = $('f-name').value.trim(), contact = $('f-contact').value.trim(), err = $('f-err');
-    if (!name || !contact) { err.textContent = '请填写称呼和联系方式，顾问才能联系到你。'; err.hidden = false; return; }
+    if (!name || !contact) { err.textContent = '请填写称呼和微信号，顾问才能联系到你。'; err.hidden = false; return; }
     err.hidden = true;
     var btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
     var done = function () {
-      $('f-ok-txt').textContent = name + '，关于「' + sel.value + '」的咨询已记录，顾问会通过 ' + contact + ' 联系你。';
+      $('f-ok-txt').textContent = name + '，关于「' + sel.value + '」的咨询已记录，顾问会通过 ' + contact + ' 添加你的微信并联系你。';
       $('f-ok').hidden = false;
       btn.disabled = false;
     };
-    var payload = { name: name, contact: contact, service: sel.value, when: $('f-when').value, msg: $('f-msg').value.trim(), website: $('f-site') ? $('f-site').value : '', t: Date.now() - started };
+    var payload = { name: name, wechat: contact, service: sel.value, when: $('f-when').value, msg: $('f-msg').value.trim(), website: $('f-site') ? $('f-site').value : '', t: Date.now() - started };
     var endpoint = document.querySelector('meta[name="lead-endpoint"]');
-    if (!endpoint || !window.fetch) { done(); return; }
+    if (!endpoint || !window.fetch) { btn.disabled = false; err.textContent = '暂时无法提交，请刷新页面后再试。'; err.hidden = false; return; }
     fetch(endpoint.content, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); done(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return fetch('https://formsubmit.co/ajax/1e0c1449a354c6f0b960f713e411311f', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ _subject: '羊驼出海新咨询｜' + payload.service,
+            _template: 'table', _captcha: 'false', _url: 'https://51.run/contact',
+            name: payload.name, '微信号': payload.wechat, '感兴趣的服务': payload.service,
+            '计划出发时间': payload.when, '情况介绍': payload.msg,
+            '提交时间（UTC）': new Date().toISOString() })
+        });
+      })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (result) { if (result.success !== true && result.success !== 'true') throw new Error('mail rejected'); done(); })
       .catch(function () { btn.disabled = false; err.textContent = '提交没有成功，请稍后再试。'; err.hidden = false; });
   });
 })();

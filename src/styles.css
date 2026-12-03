@@ -474,5 +474,10 @@ section[id] { scroll-margin-top: 96px; }
 .prose .note .ico { color: var(--green); font-size: 20px; flex-shrink: 0; margin-top: .3em; }
 .prose .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2em; }
 
-/* EW3 source date and terms */
+/* SEO article navigation */
+[data-seo-categories] { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px; }
+[data-seo-categories] a { padding:8px 16px; border-radius:24px; background:#e9f5ef; color:#086b52; }
+[id^="guides-"] { margin-bottom:42px; scroll-margin-top:100px; }
+[id^="guides-"] > h2 { margin-bottom:20px; }
+
 .ew3-note { background: var(--tint); padding: 18px; border-radius: var(--r); line-height: 1.8; margin-bottom: 24px; }
