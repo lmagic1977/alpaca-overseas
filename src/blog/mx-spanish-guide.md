@@ -63,28 +63,26 @@ service: 墨西哥工签绿卡
 
 ## 最常用的 20 句西语
 
-| 中文 | 西班牙语 |
-|---|---|
-| 你好 | Hola |
-| 早上好 | Buenos días |
-| 下午好 | Buenas tardes |
-| 谢谢 | Gracias |
-| 不客气 | De nada |
-| 请 | Por favor |
-| 对不起/打扰一下 | Perdón / Disculpe |
-| 是 / 不是 | Sí / No |
-| 我不会说西班牙语 | No hablo español |
-| 你会说英语吗？ | ¿Habla inglés? |
-| 多少钱？ | ¿Cuánto cuesta? |
-| ……在哪里？ | ¿Dónde está…? |
-| 洗手间在哪里？ | ¿Dónde está el baño? |
-| 我要这个 | Quiero esto |
-| 买单 | La cuenta, por favor |
-| 我听不懂 | No entiendo |
-| 请说慢一点 | Más despacio, por favor |
-| 我是中国人 | Soy chino / Soy china |
-| 我在这里工作 | Trabajo aquí |
-| 救命 / 帮帮我 | ¡Ayuda! |
+- 你好：**Hola**
+- 早上好：**Buenos días**
+- 下午好：**Buenas tardes**
+- 谢谢：**Gracias**
+- 不客气：**De nada**
+- 请：**Por favor**
+- 对不起/打扰一下：**Perdón / Disculpe**
+- 是 / 不是：**Sí / No**
+- 我不会说西班牙语：**No hablo español**
+- 你会说英语吗？：**¿Habla inglés?**
+- 多少钱？：**¿Cuánto cuesta?**
+- ……在哪里？：**¿Dónde está…?**
+- 洗手间在哪里？：**¿Dónde está el baño?**
+- 我要这个：**Quiero esto**
+- 买单：**La cuenta, por favor**
+- 我听不懂：**No entiendo**
+- 请说慢一点：**Más despacio, por favor**
+- 我是中国人：**Soy chino / Soy china**
+- 我在这里工作：**Trabajo aquí**
+- 救命 / 帮帮我：**¡Ayuda!**
 
 ## 不会西语也能用的小工具
 
