@@ -476,14 +476,33 @@ ew3_section = f'''<section class="sec" id="ew3"><div class="wrap">
     </table>
   </div>
   <p>第二至第四期在收到对应凭证和书面付款通知后 5 个工作日内支付。</p>
-  <h3>29.8 万元服务费之外的费用</h3>
-  <p>主申请人和随行家属按人缴费。以广州指定机构基础体检为例，15 岁及以上每人预留 <strong>580 美元 + 1,700 元人民币</strong>，2–14 岁为 580 美元 + 1,500 元人民币，2 岁以下为 580 美元 + 700 元人民币。</p>
-  <ul>
-    <li>职业移民签证申请处理费：345 美元／人，收到 NVC 或领馆缴费通知后支付。<a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html">美国国务院收费表</a></li>
-    <li>USCIS 移民费：235 美元／人，移民签证签发后支付，通常在赴美前缴纳。<a href="https://www.uscis.gov/sites/default/files/document/forms/g-1055.pdf">USCIS 收费表</a></li>
-    <li>基础体检费：在面试前向指定体检机构支付。实际金额按体检地点、年龄和预约时收费确定。<a href="https://travel.state.gov/content/travel/en/us-visas/Supplements/Supplements_by_Post/GUZ-Guangzhou.html">广州领馆体检说明</a></li>
-  </ul>
-  <p>补种疫苗、额外检查、公证、翻译、邮寄、差旅及申请人自行另聘律师的费用，按实际发生另计。政府收费以缴费时标准为准。雇主依法应承担的 PERM 招聘费和雇主律师费由雇主承担。</p>
+  <h3>第三方费用与代办服务费</h3>
+  <p>以下费用与 29.8 万元基础服务费分列。委托羊驼出海代办时，报价为<strong>实际第三方成本 + 30% 代办服务费</strong>；30% 为羊驼出海服务费，不是政府收费。已包含在基础服务费或由雇主承担的项目不重复收取，签约前逐项确认费用清单、承担方和支付方式。</p>
+  <p>下表以合作律所合同列明的金额作为预算基准，并非固定的现行政府收费。政府费按递交方式、申请人年龄、雇主资格及缴费时官方标准核算；成本变化时，代办报价按同一比例调整。金额单位为美元，人民币体检费另列。</p>
+  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="EW-3 第三方费用与代办报价表">
+    <table style="width:100%;min-width:620px;text-align:left">
+      <thead><tr><th scope="col">费用项目</th><th scope="col">第三方成本基准</th><th scope="col">30% 代办服务费</th><th scope="col">代办报价合计</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">I-140 申请费（按合同纸质递交预算）</th><td>$715</td><td>$214.50</td><td>$929.50</td></tr>
+        <tr><th scope="row">Asylum Program Fee（按雇主资格适用）</th><td>$0 / $300 / $600</td><td>$0 / $90 / $180</td><td>$0 / $390 / $780</td></tr>
+        <tr><th scope="row">I-140 加急（可选，每份申请）</th><td>$2,965</td><td>$889.50</td><td>$3,854.50</td></tr>
+        <tr><th scope="row">境外：职业移民签证申请处理费（每人）</th><td>$345</td><td>$103.50</td><td>$448.50</td></tr>
+        <tr><th scope="row">境外：USCIS 移民费（每人）</th><td>$235</td><td>$70.50</td><td>$305.50</td></tr>
+        <tr><th scope="row">境内：I-485（合同预算，每人）</th><td>$1,440</td><td>$432</td><td>$1,872</td></tr>
+        <tr><th scope="row">境内：I-765 工卡（如申请）</th><td>$260</td><td>$78</td><td>$338</td></tr>
+        <tr><th scope="row">境内：I-131 旅行文件（如申请）</th><td>$630</td><td>$189</td><td>$819</td></tr>
+        <tr><th scope="row">合资格随行家属律师费（每人，如另行委托）</th><td>$500</td><td>$150</td><td>$650</td></tr>
+        <tr><th scope="row">体检、补种疫苗、额外检查、公证、翻译及邮寄</th><td>实际报价</td><td>实际成本 × 30%</td><td>实际成本 × 1.30</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>境外领事程序与境内 I-485 是不同办理路线，相关费用不重复叠加。</strong>I-140 费用通常按申请计收，不能对每位随行家属重复计算。加急、工卡及旅行文件按实际需要选择；I-140 加急不等于加快签证排期或保证获批。</p>
+  <h4>境外主申请人预算示例</h4>
+  <p>按 I-140 $715、Asylum Program Fee $600、签证费 $345、移民费 $235 计算，第三方成本合计 $1,895，30% 代办服务费 $568.50，<strong>代办报价合计 $2,463.50</strong>；如选择 I-140 加急，再增加 $3,854.50，合计 $6,318。此示例不含基础服务费、体检、翻译、公证、邮寄、家属及差旅，且仅计入书面费用清单中确认另付的项目。</p>
+  <p>沿用本页广州基础体检预算：15 岁及以上成本暂按 1,700 元人民币、代办报价 2,210 元；2–14 岁成本暂按 1,500 元、代办报价 1,950 元；2 岁以下成本暂按 700 元、代办报价 910 元。实际按指定机构、年龄和预约时收费核算，不能套用律所合同中约 $200 的概括估计。</p>
+  <p>政府费在收到对应缴费通知后支付，体检在面试前安排。第三方费用退款按收款机构规则处理；已收取的代办服务费如何结算应另行书面约定，不将两者合并为“一律不退”。差旅和赴美后生活预算由申请人自行安排。</p>
+  <p>雇主依法应承担的 PERM 招聘费及雇主律师费由雇主承担，不纳入申请人代办报价。律所信用卡附加费仅在实际采用该支付方式时发生，不默认计入套餐。</p>
+  <p>核实收费：<a href="https://www.uscis.gov/sites/default/files/document/forms/g-1055.pdf">USCIS 收费表</a> · <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html">美国国务院收费表</a> · <a href="https://travel.state.gov/content/travel/en/us-visas/Supplements/Supplements_by_Post/GUZ-Guangzhou.html">广州领馆体检说明</a></p>
   <h3>办理失败或退出时的退款</h3>
   <div style="overflow-x:auto" tabindex="0" role="region" aria-label="EW-3 退款金额表">
     <table style="width:100%;min-width:540px;text-align:left">
